@@ -3,6 +3,12 @@
 All notable changes to this fork of Shifty. Dates are release dates. For versions up to 1.2, see
 [upstream's releases](https://github.com/thompsonate/Shifty/releases).
 
+## 1.4.3 (2026-12-18)
+
+### Fixed
+- Night Shift no longer stays on after waking your Mac in the morning. With the solar schedule,
+  Shifty could still be using the previous day's sunset and treat the morning as night.
+
 ## 1.4.2 — 2026-11-14
 
 ### Fixed

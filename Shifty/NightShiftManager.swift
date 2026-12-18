@@ -94,11 +94,15 @@ class NightShiftManager {
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: nil) { _ in
             logw("Wake from sleep notification posted")
             
-            if CBBlueLightClient.shared.scheduledState !=
-                CBBlueLightClient.shared.isNightShiftEnabled
-            {
-                self.respond(to: CBBlueLightClient.shared.scheduledState
+            let scheduledState = CBBlueLightClient.shared.scheduledState
+            if scheduledState != CBBlueLightClient.shared.isNightShiftEnabled {
+                self.respond(to: scheduledState
                         ? .enteredScheduledNightShift : .exitedScheduledNightShift)
+                // Slept through a schedule change that macOS didn't apply:
+                // apply it, unless a rule or timer is holding Night Shift off.
+                if !self.isDisabledWithTimer && !self.isDisableRuleActive {
+                    self.client.setToSchedule()
+                }
             }
             
             self.updateDarkMode()

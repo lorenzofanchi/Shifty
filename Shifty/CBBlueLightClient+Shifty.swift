@@ -120,20 +120,25 @@ extension CBBlueLightClient {
                 logw("Found nil for object BrightnessSystemClient. Returning false for scheduledState.")
                 return false
             }
-            let now = Date()
             logw("sunset: \(sunset)")
             logw("sunrise: \(sunrise)")
-            
-            // For some reason, BrightnessSystemClient.isDaylight doesn't track perfectly with sunrise and sunset
-            // Should return true when not daylight
-            let scheduledState : Bool
-            let order = NSCalendar.current.compare(sunrise, to: sunset, toGranularity: .day)
-            switch order {
-                case .orderedSame, .orderedAscending:
-                    scheduledState = now >= sunset || now <= sunrise
-                case .orderedDescending:
-                    scheduledState = now >= sunset && now <= sunrise
+
+            // CoreBrightness refreshes sunrise and sunset only now and then, so
+            // after a night asleep they can still be yesterday's, and comparing
+            // full dates then reads the morning as after sunset. Compare times
+            // of day instead: they move a minute or two a day.
+            // (BrightnessSystemClient.isDaylight doesn't track sunrise and sunset well either.)
+            let calendar = Calendar.current
+            func minuteOfDay(_ date: Date) -> Int {
+                let parts = calendar.dateComponents([.hour, .minute], from: date)
+                return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
             }
+            let now = minuteOfDay(Date())
+            let rise = minuteOfDay(sunrise)
+            let set = minuteOfDay(sunset)
+            let scheduledState = rise < set
+                ? now >= set || now < rise
+                : now >= set && now < rise
             logw("scheduled state: \(scheduledState)")
             return scheduledState
         }

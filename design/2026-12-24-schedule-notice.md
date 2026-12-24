@@ -21,6 +21,10 @@ The macOS 27.3 update coincided with Night Shift's schedule going from Sunset to
 
 Non-goals: restoring silently, noticing changes unrelated to an update, notifications.
 
+Known limit: a schedule that goes off while Shifty is running isn't noticed, since that looks the same as
+turning it off yourself. On 15 December it was still on when Shifty quit for the update, and off when
+Shifty next started.
+
 ## Approaches
 - Menu rows: least code, works with arrow keys. Not chosen.
 - **Card**: hardest to miss. Chosen, without the "what changed" lines.

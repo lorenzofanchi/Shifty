@@ -25,8 +25,10 @@ final class ScheduleNotice {
     var isShowing: Bool { memory.lost != nil }
 
     func appLaunched() {
+        // Not operatingSystemVersionString, which changes with the language.
+        let v = ProcessInfo.processInfo.operatingSystemVersion
         memory.launched(schedule: SavedSchedule(NightShiftManager.shared.schedule),
-                        macOS: ProcessInfo.processInfo.operatingSystemVersionString)
+                        macOS: "\(v.majorVersion).\(v.minorVersion).\(v.patchVersion)")
         if let lost = memory.lost {
             logw("Night Shift's schedule is off, and was \(lost.rawValue) before macOS was updated")
         }
@@ -38,8 +40,9 @@ final class ScheduleNotice {
     func turnOn() {
         guard let lost = memory.lost else { return }
         NightShiftManager.shared.schedule = ScheduleType(lost)
-        memory.scheduleRead(lost)
-        logw("Restored Night Shift's schedule: \(lost.rawValue)")
+        // Read back rather than assumed, so the notice stays if it didn't take.
+        memory.scheduleRead(SavedSchedule(NightShiftManager.shared.schedule))
+        logw("Set Night Shift's schedule back to \(lost.rawValue)")
     }
 
     func keepOff() {
@@ -219,6 +222,7 @@ final class MenuBarBadge: NSView {
             icon.draw(in: rect)
             let gap = diameter + 3
             NSGraphicsContext.current?.compositingOperation = .destinationOut
+            NSColor.black.setFill()
             NSBezierPath(ovalIn: NSRect(x: rect.midX + offset.x - gap / 2, y: rect.midY + offset.y - gap / 2,
                                         width: gap, height: gap)).fill()
             return true

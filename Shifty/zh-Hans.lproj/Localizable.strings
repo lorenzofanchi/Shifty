@@ -119,6 +119,6 @@
 "How quickly Night Shift fades when Shifty turns it on or off." = "Shifty 开启或关闭“夜览”模式时的渐变速度。";
 "Disabled for the domain, except the subdomains below" = "对此域名停用，但下方的子域名除外";
 
-"notice.schedule_off" = "“夜览”的定时设置已关闭";
+"notice.schedule_off" = "“夜览”模式的定时已关闭";
 "notice.turn_on" = "打开";
 "notice.keep_off" = "保持关闭";

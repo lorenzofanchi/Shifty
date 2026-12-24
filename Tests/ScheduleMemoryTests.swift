@@ -58,7 +58,6 @@ enum ScheduleMemoryTests {
         }
         let suite = "ScheduleMemoryTests-\(ProcessInfo.processInfo.processIdentifier)"
         let defaults = UserDefaults(suiteName: suite)!
-        defer { defaults.removePersistentDomain(forName: suite) }
         m = ScheduleMemory(last: custom, macOS: "27.3", lost: .solar)
         m.save(to: defaults)
         expect(ScheduleMemory(from: defaults) == m, "memory survives a restart")

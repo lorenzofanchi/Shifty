@@ -3,6 +3,12 @@
 All notable changes to this fork of Shifty. Dates are release dates. For versions up to 1.2, see
 [upstream's releases](https://github.com/thompsonate/Shifty/releases).
 
+## 1.5.1 — 2026-12-24
+
+### Changed
+- Shifty tells you whenever Night Shift's schedule is off, not only after a macOS update. Turn it on
+  or keep it off from the menu. Turning it off in Shifty's settings counts as keeping it off.
+
 ## 1.5 — 2026-12-24
 
 ### Added

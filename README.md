@@ -18,8 +18,8 @@ A menu bar app for macOS that turns Night Shift off for the apps and websites yo
 - 👆 **Quick Toggle.** Pick which click on the menu bar icon switches Night Shift on or off, left or
   right. The other click opens the menu.
 - 🗓️ **Schedule.** Sunset to sunrise, or custom hours, set from Shifty's settings.
-- 🔔 **A heads-up when an update turns your schedule off.** If Night Shift's schedule is off after a
-  macOS update, the menu bar icon gets an orange dot and the menu offers to turn it on again.
+- 🔔 **A heads-up when the schedule is off.** Without it, Night Shift doesn't start by itself. The menu
+  bar icon gets an orange dot, and the menu lets you turn the schedule on or keep it off.
 - 🌗 **Transition speed.** Make Night Shift fade on and off faster or slower than macOS does.
 - 🌙 **Dark Mode on the Night Shift schedule**, so the two change together.
 - 🖥️ **True Tone control**, with your Night Shift rules applied to it as well.

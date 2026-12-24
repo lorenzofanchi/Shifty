@@ -34,59 +34,44 @@ enum SavedSchedule: RawRepresentable, Equatable {
 }
 
 
-/// Notices when a macOS update has turned Night Shift's schedule off, as 27.3
-/// appears to have done. Only compares across launches on different versions of
-/// macOS, so turning the schedule off yourself isn't mistaken for it.
+/// Knows when to say that Night Shift's schedule is off, and which schedule to
+/// offer back. Without one, Night Shift never starts by itself, so off is worth
+/// saying whatever caused it, until the person chooses to keep it that way.
 struct ScheduleMemory: Equatable {
-    private(set) var last: SavedSchedule?
-    private(set) var macOS: String?
-    /// The schedule to offer back, while there's something to say.
-    private(set) var lost: SavedSchedule?
+    init() {}
 
-    init(last: SavedSchedule? = nil, macOS: String? = nil, lost: SavedSchedule? = nil) {
-        self.last = last
-        self.macOS = macOS
-        self.lost = lost
-    }
+    private var last: SavedSchedule?
+    private var isKeptOff = false
+    private var isOff = false
 
-    mutating func launched(schedule: SavedSchedule?, macOS: String) {
-        if schedule == nil, let last, let previous = self.macOS, previous != macOS {
-            lost = last
-        }
-        self.macOS = macOS
-        scheduleRead(schedule)
-    }
+    var isNoticeDue: Bool { isOff && !isKeptOff }
+    var toRestore: SavedSchedule { last ?? .solar }
 
-    /// Off says nothing about a lost schedule, since macOS reports every Night
-    /// Shift change this way. A schedule that's on means it's been dealt with.
-    mutating func scheduleRead(_ schedule: SavedSchedule?) {
-        last = schedule
-        if schedule != nil {
-            lost = nil
+    mutating func read(_ schedule: SavedSchedule?) {
+        isOff = schedule == nil
+        if let schedule {
+            last = schedule
+            isKeptOff = false
         }
     }
 
     mutating func keepOff() {
-        lost = nil
+        isKeptOff = true
     }
 }
 
 
 extension ScheduleMemory {
     private static let lastKey = "lastSchedule"
-    private static let macOSKey = "lastMacOSVersion"
-    private static let lostKey = "lostSchedule"
+    private static let keptOffKey = "isScheduleKeptOff"
 
     init(from defaults: UserDefaults) {
-        self.init(
-            last: defaults.string(forKey: Self.lastKey).flatMap(SavedSchedule.init),
-            macOS: defaults.string(forKey: Self.macOSKey),
-            lost: defaults.string(forKey: Self.lostKey).flatMap(SavedSchedule.init))
+        last = defaults.string(forKey: Self.lastKey).flatMap(SavedSchedule.init)
+        isKeptOff = defaults.bool(forKey: Self.keptOffKey)
     }
 
     func save(to defaults: UserDefaults) {
         defaults.set(last?.rawValue, forKey: Self.lastKey)
-        defaults.set(macOS, forKey: Self.macOSKey)
-        defaults.set(lost?.rawValue, forKey: Self.lostKey)
+        defaults.set(isKeptOff, forKey: Self.keptOffKey)
     }
 }

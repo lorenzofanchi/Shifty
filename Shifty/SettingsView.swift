@@ -294,7 +294,10 @@ private struct NightShiftPane: View {
             }
         } set: { kind in
             switch kind {
-            case .off: observer.schedule = .off
+            case .off:
+                observer.schedule = .off
+                // Chosen here, so there's no need to point it out.
+                ScheduleNotice.shared.keepOff()
             case .solar: observer.schedule = .solar
             case .custom:
                 // The times macOS keeps from the last custom schedule.

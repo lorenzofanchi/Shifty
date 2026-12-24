@@ -6,8 +6,8 @@
 import Cocoa
 import SwiftLog
 
-/// Offers Night Shift's schedule back when a macOS update has turned it off:
-/// a card at the top of the menu, and a dot on the menu bar icon.
+/// Says when Night Shift's schedule is off, and offers to turn it on: a card at
+/// the top of the menu, and a dot on the menu bar icon.
 /// Main thread only.
 final class ScheduleNotice {
     static let shared = ScheduleNotice()
@@ -22,32 +22,28 @@ final class ScheduleNotice {
         }
     }
 
-    var isShowing: Bool { memory.lost != nil }
+    var isShowing: Bool { memory.isNoticeDue }
 
     func appLaunched() {
-        // Not operatingSystemVersionString, which changes with the language.
-        let v = ProcessInfo.processInfo.operatingSystemVersion
-        memory.launched(schedule: SavedSchedule(NightShiftManager.shared.schedule),
-                        macOS: "\(v.majorVersion).\(v.minorVersion).\(v.patchVersion)")
-        if let lost = memory.lost {
-            logw("Night Shift's schedule is off, and was \(lost.rawValue) before macOS was updated")
-        }
-        NightShiftManager.shared.onNightShiftChange {
-            self.memory.scheduleRead(SavedSchedule(NightShiftManager.shared.schedule))
-        }
+        readSchedule()
+        NightShiftManager.shared.onNightShiftChange { self.readSchedule() }
     }
 
     func turnOn() {
-        guard let lost = memory.lost else { return }
-        NightShiftManager.shared.schedule = ScheduleType(lost)
+        let schedule = memory.toRestore
+        NightShiftManager.shared.schedule = ScheduleType(schedule)
         // Read back rather than assumed, so the notice stays if it didn't take.
-        memory.scheduleRead(SavedSchedule(NightShiftManager.shared.schedule))
-        logw("Set Night Shift's schedule back to \(lost.rawValue)")
+        readSchedule()
+        logw("Turned on Night Shift's schedule: \(schedule.rawValue)")
     }
 
     func keepOff() {
         memory.keepOff()
         logw("Kept Night Shift's schedule off")
+    }
+
+    private func readSchedule() {
+        memory.read(SavedSchedule(NightShiftManager.shared.schedule))
     }
 }
 

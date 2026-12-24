@@ -12,43 +12,30 @@ enum ScheduleMemoryTests {
     static func main() {
         let custom = SavedSchedule.custom(startHour: 22, startMinute: 5, endHour: 7, endMinute: 30)
 
-        // Lost across an update
+        // Off, with nothing remembered
         var m = ScheduleMemory()
-        m.launched(schedule: .solar, macOS: "27.2")
-        expect(m.lost == nil, "a schedule that's on is not lost")
-        m.launched(schedule: nil, macOS: "27.3")
-        expect(m.lost == .solar, "off after an update is lost")
-        m.scheduleRead(nil)
-        expect(m.lost == .solar, "a notification with the schedule still off keeps the notice")
-        m.launched(schedule: nil, macOS: "27.3")
-        m.launched(schedule: nil, macOS: "27.3.1")
-        expect(m.lost == .solar, "restarts and further updates keep the notice")
-        m.scheduleRead(custom)
-        expect(m.lost == nil, "setting any schedule clears the notice")
-        m.launched(schedule: nil, macOS: "27.4")
-        expect(m.lost == custom, "the most recent schedule is the one restored")
+        expect(!m.isNoticeDue, "nothing to say before the schedule has been read")
+        m.read(nil)
+        expect(m.isNoticeDue, "off shows the notice, even on the first run")
+        expect(m.toRestore == .solar, "with nothing remembered, offer sunset to sunrise")
+
+        // On, then off
+        m.read(custom)
+        expect(!m.isNoticeDue, "setting any schedule clears the notice")
+        m.read(nil)
+        expect(m.isNoticeDue, "going off while Shifty runs shows the notice")
+        expect(m.toRestore == custom, "the last schedule is the one restored")
+        m.read(nil)
+        expect(m.isNoticeDue && m.toRestore == custom, "reading off again changes nothing")
 
         // Keep off
         m.keepOff()
-        expect(m.lost == nil, "keep off clears the notice")
-        m.launched(schedule: nil, macOS: "27.5")
-        expect(m.lost == nil, "keep off holds across later updates")
-
-        // Turned off by the person
-        m = ScheduleMemory()
-        m.launched(schedule: .solar, macOS: "27.2")
-        m.scheduleRead(nil)
-        m.launched(schedule: nil, macOS: "27.3")
-        expect(m.lost == nil, "turned off while Shifty ran is not lost")
-        m = ScheduleMemory()
-        m.launched(schedule: .solar, macOS: "27.2")
-        m.launched(schedule: nil, macOS: "27.2")
-        expect(m.lost == nil, "off without an update is not lost")
-
-        // First run
-        m = ScheduleMemory()
-        m.launched(schedule: nil, macOS: "27.3")
-        expect(m.lost == nil, "first run has nothing to have lost")
+        expect(!m.isNoticeDue, "keep off clears the notice")
+        m.read(nil)
+        expect(!m.isNoticeDue, "keep off holds while the schedule stays off")
+        m.read(.solar)
+        m.read(nil)
+        expect(m.isNoticeDue, "after a schedule is set again, going off shows the notice again")
 
         // Storage
         expect(SavedSchedule(rawValue: custom.rawValue) == custom, "custom times survive saving")
@@ -58,11 +45,18 @@ enum ScheduleMemoryTests {
         }
         let suite = "ScheduleMemoryTests-\(ProcessInfo.processInfo.processIdentifier)"
         let defaults = UserDefaults(suiteName: suite)!
-        m = ScheduleMemory(last: custom, macOS: "27.3", lost: .solar)
+        m = ScheduleMemory()
+        m.read(custom)
+        m.read(nil)
         m.save(to: defaults)
-        expect(ScheduleMemory(from: defaults) == m, "memory survives a restart")
-        m.keepOff(); m.save(to: defaults)
-        expect(ScheduleMemory(from: defaults).lost == nil, "a cleared notice stays cleared after a restart")
+        m = ScheduleMemory(from: defaults)
+        m.read(nil)
+        expect(m.isNoticeDue && m.toRestore == custom, "the notice and the schedule survive a restart")
+        m.keepOff()
+        m.save(to: defaults)
+        m = ScheduleMemory(from: defaults)
+        m.read(nil)
+        expect(!m.isNoticeDue, "keep off survives a restart")
 
         print(failures == 0 ? "All tests passed" : "\(failures) failed")
         defaults.removePersistentDomain(forName: suite)

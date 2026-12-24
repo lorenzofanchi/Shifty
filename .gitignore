@@ -74,3 +74,6 @@ fastlane/test_output
 *.code-workspace
 TODO.md
 .claude/
+
+# Design mockups
+mocks/

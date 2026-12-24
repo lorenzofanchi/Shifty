@@ -20,6 +20,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @IBOutlet weak var statusMenu: NSMenu!
     let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     var statusItemClicked: (() -> Void)?
+    private var badge: MenuBarBadge?
 
     lazy var settingsWindowController = SettingsWindowController()
 
@@ -83,6 +84,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         logw("Night Shift state: \(NightShiftManager.shared.isNightShiftEnabled)")
         logw("Schedule: \(NightShiftManager.shared.schedule)")
         logw("")
+
+        // Before the icon's own listener, so the icon shows the outcome.
+        ScheduleNotice.shared.appLaunched()
 
         updateMenuBarIcon()
         setStatusToggle()
@@ -183,7 +187,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             : #imageLiteral(resourceName: "sunOpenIcon")
         icon.isTemplate = true
         DispatchQueue.main.async {
-            self.statusItem.button?.image = icon
+            guard let button = self.statusItem.button else { return }
+            let hasNotice = ScheduleNotice.shared.isShowing
+            button.image = hasNotice ? MenuBarBadge.cutOut(of: icon) : icon
+            button.toolTip = hasNotice ? ScheduleNotice.title : nil
+            button.setAccessibilityLabel(hasNotice ? "Shifty, \(ScheduleNotice.title)" : "Shifty")
+
+            if hasNotice && self.badge == nil {
+                self.badge = MenuBarBadge(on: button)
+            }
+            self.badge?.isHidden = !hasNotice
         }
     }
 

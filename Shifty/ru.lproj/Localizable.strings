@@ -118,3 +118,7 @@
 "Very Fast" = "Очень быстро";
 "How quickly Night Shift fades when Shifty turns it on or off." = "Насколько быстро Night Shift плавно включается или выключается, когда это делает Shifty.";
 "Disabled for the domain, except the subdomains below" = "Отключено для домена, кроме поддоменов ниже";
+
+"notice.schedule_off" = "Расписание Night Shift выключено";
+"notice.turn_on" = "Включить";
+"notice.keep_off" = "Не включать";

@@ -46,6 +46,7 @@ class StatusMenuController: NSObject, NSMenuDelegate {
     
     var nightShiftSwitchView: NSView?
     var trueToneSwitchView: NSView?
+    private let scheduleNoticeMenuItem = NSMenuItem()
     
     let calendar = NSCalendar(identifier: .gregorian)!
     
@@ -100,6 +101,18 @@ class StatusMenuController: NSObject, NSMenuDelegate {
             height: trueToneSwitchView.fittingSize.height)
         trueToneSwitchView.autoresizingMask = [.width]
 
+        let noticeView = ScheduleNoticeView {
+            (NSApp.delegate as? AppDelegate)?.updateMenuBarIcon()
+        }
+        noticeView.frame = CGRect(
+            x: 0, y: 0,
+            width: max(statusMenu.size.width, noticeView.fittingSize.width),
+            height: noticeView.fittingSize.height)
+        noticeView.autoresizingMask = [.width]
+        scheduleNoticeMenuItem.view = noticeView
+        scheduleNoticeMenuItem.isHidden = true
+        statusMenu.insertItem(scheduleNoticeMenuItem, at: 0)
+
         disableHourMenuItem.title = NSLocalizedString("menu.disable_hour", comment: "Disable for an hour")
         disableCustomMenuItem.title = NSLocalizedString("menu.disable_custom", comment: "Disable for custom time...")
         settingsMenuItem.title = NSLocalizedString("menu.preferences", comment: "Settings...")
@@ -139,6 +152,7 @@ class StatusMenuController: NSObject, NSMenuDelegate {
         var currentSubdomain = BrowserManager.shared.currentSubdomain
         
         setDescriptionText(keepVisible: true)
+        scheduleNoticeMenuItem.isHidden = !ScheduleNotice.shared.isShowing
         
         // In languages that don't use spaces, we need to add spaces around app name if it's in Latin-script letters.
         // These languages should not include spaces around the "%@" in its Localizable.strings file.

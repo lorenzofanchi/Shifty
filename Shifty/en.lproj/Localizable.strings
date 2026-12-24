@@ -64,3 +64,7 @@
 "menu.allow_accessibility" = "Allow Website Shifting…";
 "setup.rule_example_domain" = "Disable for github.com";
 "setup.rule_example_subdomain" = "Disable for gist.github.com";
+
+"notice.schedule_off" = "Night Shift’s schedule is off";
+"notice.turn_on" = "Turn on";
+"notice.keep_off" = "Keep off";

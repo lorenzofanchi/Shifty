@@ -45,6 +45,8 @@
 		497B2395200B576700669DDE /* NightShiftManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497B2392200B576700669DDE /* NightShiftManager.swift */; };
 		497B2396200B576700669DDE /* NotificationName+Shifty.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497B2393200B576700669DDE /* NotificationName+Shifty.swift */; };
 		4E96C36BAD29F1F8FEB96769 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A9D0D04AF4C9514CCE1774 /* SettingsView.swift */; };
+		5C0E71A12F0D3A1100A1B2C3 /* ScheduleNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0E71A12F0D3A1100A1B2C4 /* ScheduleNotice.swift */; };
+		5C0E71A12F0D3A1100A1B2C1 /* ScheduleMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0E71A12F0D3A1100A1B2C2 /* ScheduleMemory.swift */; };
 		6FE61FC157158E55EB6722FB /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 790FE2A060A4BB69E1A21E3E /* SettingsWindowController.swift */; };
 		B2FB1D17C62BCFBF11038F46 /* Pods_Shifty.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0B4370CFA537EB219F40DC7 /* Pods_Shifty.framework */; };
 		E3966E78084A032A362EF5AA /* SetupPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBEF6D8FDDC00AC08920249A /* SetupPreviews.swift */; };
@@ -145,6 +147,8 @@
 		D0B4370CFA537EB219F40DC7 /* Pods_Shifty.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Shifty.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		EBEF6D8FDDC00AC08920249A /* SetupPreviews.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SetupPreviews.swift; path = Shifty/SetupPreviews.swift; sourceTree = "<group>"; };
 		F3A9D0D04AF4C9514CCE1774 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = Shifty/SettingsView.swift; sourceTree = "<group>"; };
+		5C0E71A12F0D3A1100A1B2C4 /* ScheduleNotice.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScheduleNotice.swift; path = Shifty/ScheduleNotice.swift; sourceTree = "<group>"; };
+		5C0E71A12F0D3A1100A1B2C2 /* ScheduleMemory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScheduleMemory.swift; path = Shifty/ScheduleMemory.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -249,6 +253,8 @@
 				437556B31FF745A6001951AB /* Setup.swift */,
 				43B6125F1FFC298200724DAE /* Setup.storyboard */,
 				F3A9D0D04AF4C9514CCE1774 /* SettingsView.swift */,
+				5C0E71A12F0D3A1100A1B2C4 /* ScheduleNotice.swift */,
+				5C0E71A12F0D3A1100A1B2C2 /* ScheduleMemory.swift */,
 			);
 			name = Controllers;
 			sourceTree = "<group>";
@@ -550,6 +556,8 @@
 				435F0384208027C600ABA2EB /* BrowserManager.swift in Sources */,
 				43CA44EA26DB53DA00537DED /* CBBlueLightClient+Shifty.swift in Sources */,
 				4E96C36BAD29F1F8FEB96769 /* SettingsView.swift in Sources */,
+				5C0E71A12F0D3A1100A1B2C3 /* ScheduleNotice.swift in Sources */,
+				5C0E71A12F0D3A1100A1B2C1 /* ScheduleMemory.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

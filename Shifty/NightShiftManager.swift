@@ -209,7 +209,11 @@ class NightShiftManager {
             }
         case .scheduleChanged:
             userSet = .notSet
-            client.setToSchedule()
+            if isDisabledWithTimer || isDisableRuleActive {
+                client.setNightShiftEnabled(false)
+            } else {
+                client.setToSchedule()
+            }
         }
         logw("Responded to event: \(event)")
     }

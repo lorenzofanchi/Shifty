@@ -118,3 +118,7 @@
 "Very Fast" = "Très rapide";
 "How quickly Night Shift fades when Shifty turns it on or off." = "La vitesse du fondu de Night Shift quand Shifty l’active ou le désactive.";
 "Disabled for the domain, except the subdomains below" = "Désactivé pour le domaine, sauf les sous-domaines ci-dessous";
+
+"notice.schedule_off" = "Programmation de Night Shift désactivée";
+"notice.turn_on" = "Activer";
+"notice.keep_off" = "Laisser désactivée";

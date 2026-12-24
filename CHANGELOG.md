@@ -3,6 +3,15 @@
 All notable changes to this fork of Shifty. Dates are release dates. For versions up to 1.2, see
 [upstream's releases](https://github.com/thompsonate/Shifty/releases).
 
+## Unreleased
+
+### Added
+- **Shifty tells you when a macOS update has turned Night Shift's schedule off.** The menu bar icon
+  gets an orange dot, and the menu offers to turn the schedule on again or keep it off.
+
+### Fixed
+- Changing the schedule no longer turns Night Shift on while a rule or timer is keeping it off.
+
 ## 1.4.2 — 2026-11-14
 
 ### Fixed

@@ -37,6 +37,12 @@ enum ScheduleMemoryTests {
         m.read(nil)
         expect(m.isNoticeDue, "after a schedule is set again, going off shows the notice again")
 
+        // Turned off in Shifty's settings, which says keep off before off is read
+        m.read(.solar)
+        m.keepOff()
+        m.read(nil)
+        expect(!m.isNoticeDue, "turning it off in Shifty's settings shows no notice")
+
         // Storage
         expect(SavedSchedule(rawValue: custom.rawValue) == custom, "custom times survive saving")
         expect(SavedSchedule(rawValue: "solar") == .solar, "solar survives saving")
